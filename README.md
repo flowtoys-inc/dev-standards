@@ -159,6 +159,9 @@ Name a stack in the rules, not the repos that use it.
    delete branches on merge, Actions may create PRs).
 3. Add `pr.yml`, `ci.yml`, `release.yml`, the release-please config and
    `dependabot.yml` from the quickstart.
+4. Write a `README.md` with a quickstart and, if the repo ships something,
+   links to the latest release and `CHANGELOG.md`. release-please creates
+   `CHANGELOG.md` and the first `vX.Y.Z` tag.
 
 ## Repository settings as code (planned)
 

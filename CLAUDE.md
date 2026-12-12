@@ -286,6 +286,25 @@ Once that repo exists, settings change only through it.
 - **Release PRs don't get CI.** release-please opens them with
   `GITHUB_TOKEN`, so no workflows run on them. They only touch version
   files and `CHANGELOG.md`.
+- **Every repo that ships something has three release records:**
+  - `README.md` says how to get the latest release, and links to
+    `CHANGELOG.md` and the GitHub Releases page.
+  - `CHANGELOG.md` is written by release-please. PR titles become its
+    entries, so write them for someone deciding whether to update.
+  - An immutable `vX.Y.Z` tag with a GitHub Release. Only release-please
+    creates version tags. Never tag by hand, and never move, delete or
+    reuse a published tag: ship a new patch version instead.
+- **Before merging a release PR, check:**
+  - The version bump and every changelog entry are right. Fix a wrong
+    entry with a `BEGIN_COMMIT_OVERRIDE` block in the merged PR's body,
+    not by editing the file.
+  - The README still matches what is about to ship.
+  - Everything in the changelog that touches hardware has a passing
+    hardware check, not only the change you came to release.
+- **A release is done when users can get it.** A tag alone isn't enough.
+  - Finish every publish step after the tag (update feed, store, server),
+    then read the live version back from where users get it.
+  - Write those steps down in `brain/RELEASING.md`.
 - **Ask before outward-facing actions:** merging, pushing to the default
   branch, publishing releases, or changing repo or org settings.
 

@@ -20,6 +20,19 @@ Each repo's own README says how to build and test it.
    release-please uses it to pick the next version and write the
    changelog.
 
+## Releases
+
+release-please keeps a release PR open. Merging it updates
+`CHANGELOG.md`, tags `vX.Y.Z` and publishes a GitHub Release.
+
+- Never edit the changelog or version files, or create or move version
+  tags, by hand.
+- Before merging it, check that the README matches what ships, and that
+  every hardware-facing change in the changelog was tested on a real
+  device.
+- The release is done when users can get it, not when it's tagged. Follow
+  the repo's `brain/RELEASING.md` to the end.
+
 ## Before you push
 
 - Run the repo's formatter, linter and tests. The README lists the
