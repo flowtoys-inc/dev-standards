@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.2](https://github.com/flowtoys-inc/dev-standards/compare/v0.1.1...v0.1.2) (2026-12-13)
+
+
+### Documentation
+
+* drop the repeated changelog wording ([#11](https://github.com/flowtoys-inc/dev-standards/issues/11)) ([7805714](https://github.com/flowtoys-inc/dev-standards/commit/78057142610f950d50cfbe198cfe54a9bdd02be4))
+* let a repo define its own release scheme ([#12](https://github.com/flowtoys-inc/dev-standards/issues/12)) ([1293c80](https://github.com/flowtoys-inc/dev-standards/commit/1293c80195dcbd1e3d77762b1638867b6c45e685))
+* say what every release contains and when it is done ([#9](https://github.com/flowtoys-inc/dev-standards/issues/9)) ([672e929](https://github.com/flowtoys-inc/dev-standards/commit/672e9291e0a609fcabd7dc5c857b3b3385aaf65f))
+
 ## [0.1.1](https://github.com/flowtoys-inc/dev-standards/compare/v0.1.0...v0.1.1) (2026-10-29)
 
 
