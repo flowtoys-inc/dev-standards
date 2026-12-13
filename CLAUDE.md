@@ -289,8 +289,8 @@ Once that repo exists, settings change only through it.
 - **Every repo that ships something has three release records:**
   - `README.md` says how to get the latest release, and links to
     `CHANGELOG.md` and the GitHub Releases page.
-  - `CHANGELOG.md` is written by release-please. PR titles become its
-    entries, so write them for someone deciding whether to update.
+  - `CHANGELOG.md`. PR titles become its entries, so write them for
+    someone deciding whether to update.
   - An immutable `vX.Y.Z` tag with a GitHub Release. Only release-please
     creates version tags. Never tag by hand, and never move, delete or
     reuse a published tag: ship a new patch version instead.
