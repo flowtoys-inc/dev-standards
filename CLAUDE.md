@@ -276,7 +276,7 @@ Once that repo exists, settings change only through it.
   `revert`. Mark breaking changes with `!` or a `BREAKING CHANGE:` footer.
   The squash commit takes the PR title, and release-please reads it.
 - **Use semantic versioning, with one version per repo,** managed by
-  release-please.
+  release-please unless the repo defines its own release scheme.
   - Merging the release PR tags `vX.Y.Z`, updates `CHANGELOG.md` and
     publishes a GitHub Release.
   - **Never hand-edit** `CHANGELOG.md`, `.release-please-manifest.json`
@@ -291,9 +291,14 @@ Once that repo exists, settings change only through it.
     `CHANGELOG.md` and the GitHub Releases page.
   - `CHANGELOG.md`. PR titles become its entries, so write them for
     someone deciding whether to update.
-  - An immutable `vX.Y.Z` tag with a GitHub Release. Only release-please
-    creates version tags. Never tag by hand, and never move, delete or
-    reuse a published tag: ship a new patch version instead.
+  - An immutable `vX.Y.Z` tag with a GitHub Release, both created by
+    release-please, never by hand.
+- **A repo can define its own release scheme** where release-please
+  doesn't fit, such as a store app whose platforms ship different builds,
+  or firmware whose version is set by hand. Its `CLAUDE.md` or `brain/`
+  says who tags, how tags are named and where the release notes live.
+- **In every scheme, a tag marks the commit that shipped.** Never move,
+  delete or reuse a published release tag: ship a new version instead.
 - **Before merging a release PR, check:**
   - The version bump and every changelog entry are right. Fix a wrong
     entry with a `BEGIN_COMMIT_OVERRIDE` block in the merged PR's body,
