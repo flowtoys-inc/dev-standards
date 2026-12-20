@@ -115,7 +115,7 @@ Mobile and desktop apps.
 
 Python is for tooling, scripts, test harnesses and firmware updaters.
 
-- **Use the latest stable CPython.** It is currently **3.14**. Pin it in
+- **Use the latest stable CPython.** It is currently **3.15**. Pin it in
   `.python-version`, with `requires-python` in `pyproject.toml`.
 - **Manage everything with [uv](https://docs.astral.sh/uv/).**
   - `uv sync` creates `.venv`. Run everything as `uv run …`.
