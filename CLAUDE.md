@@ -182,12 +182,25 @@ rules.
 
   | Repo type | Minimum CI |
   |---|---|
-  | any repo | `pr-checks.yml` (PR title + secret scan) |
+  | public repo | `pr-checks.yml` (PR title + secret scan) |
+  | private repo | none for the PR title and secret scan: run `scripts/pr-checks.sh` before each push (below) |
   | firmware, desktop, tooling | also build, lint and test on Linux |
   | Flutter app | also `flutter analyze` and `flutter test` on Linux |
   | KiCad hardware | nothing else required |
   | docs | also build the docs, path-filtered |
 
+- **Private repos check the PR title and scan for secrets locally.**
+  `pr-checks.yml` takes seconds, but every run bills a whole minute, and
+  it runs on each push, reopen and edit of every PR. Across the private
+  repos that came to about 1,100 minutes in one month, more than half
+  the allowance. So private repos leave that workflow off, and nothing
+  on GitHub checks either thing there:
+  - Before each push, run `scripts/pr-checks.sh` from this repo, inside
+    the repo you're pushing. It checks the title and runs TruffleHog over
+    the branch's commits. `--install-hook` makes the scan a pre-push hook.
+  - Read the PR title again before you merge. It becomes the commit
+    release-please reads.
+  - Public repos keep calling `pr-checks.yml`: their minutes are free.
 - **GitHub Actions is the only CI.** Some repos still carry a
   `.gitlab-ci.yml` from the GitLab migration, which never runs here.
   Replace it with workflows that call the reusable ones, or delete it.

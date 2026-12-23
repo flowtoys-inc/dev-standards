@@ -45,7 +45,10 @@ instead.
 - For firmware that touches LEDs, motion, radio, battery, flash or
   timing, test on a real device. Say in the PR what you flashed and what
   you saw.
-- Never commit secrets. Every PR is scanned for them.
+- Never commit secrets. In a private repo nothing on GitHub scans for
+  them or checks the PR title, so run
+  [`scripts/pr-checks.sh`](README.md#pr-checks-on-your-own-machine)
+  before each push. Public repos are scanned on every PR.
 
 ## CI costs real money
 

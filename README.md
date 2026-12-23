@@ -44,7 +44,7 @@ Code find them.
 
 | Workflow | Use it for | Check name in the caller |
 |---|---|---|
-| `pr-checks.yml` | Conventional Commit PR title + TruffleHog secret scan, in one job; the scan skips `edited` events | `<job id> / pr-checks` |
+| `pr-checks.yml` | Conventional Commit PR title + TruffleHog secret scan, in one job; the scan skips `edited` events. For public repos: private repos run [`scripts/pr-checks.sh`](#pr-checks-on-your-own-machine) instead | `<job id> / pr-checks` |
 | `rust-ci.yml` | `rust-toolchain.toml`, `cargo fmt`, `cargo deny`, clippy, tests, optional `extra-checks`, in one job | `<job id> / Rust` |
 | `release-please.yml` | semver release PRs, `CHANGELOG.md`, tags, GitHub Releases; outputs `release_created` and `tag_name` | (not a check) |
 
@@ -129,6 +129,29 @@ Add `.github/dependabot.yml` with a weekly, grouped `github-actions`
 entry (copy [this repo's](.github/dependabot.yml)), and it will propose
 bumps to the pinned SHA as new releases of this repo ship.
 
+### PR checks on your own machine
+
+Every run of `pr-checks.yml` bills a private repo a whole minute, on each
+push, reopen and edit of every PR. Private repos leave it off and run the
+same two checks locally, from a checkout of this repo:
+
+```sh
+cd <the repo you're pushing>
+path/to/dev-standards/scripts/pr-checks.sh                  # PR title + secret scan
+path/to/dev-standards/scripts/pr-checks.sh --title "fix: …" # check a title you're about to use
+path/to/dev-standards/scripts/pr-checks.sh --install-hook   # scan before every push
+```
+
+- **Title:** `--title`, else the open PR's title (through `gh`), else the
+  newest commit's subject.
+- **Scan:** the commits on `HEAD` that the base branch doesn't have
+  (`--base <ref>` to choose it), reporting verified and unknown results,
+  as the workflow does.
+- **Needs** `trufflehog` on `PATH` (`brew install trufflehog`), or a
+  running Docker, which runs the same TruffleHog release the workflow
+  pins.
+- **Tests:** `scripts/test-pr-checks.sh`.
+
 ### Access from other repos
 
 This repo is public, so any repo can call its workflows, private or
@@ -137,8 +160,10 @@ Name a stack in the rules, not the repos that use it.
 
 ## Adopting in an existing repo
 
-1. Replace inline PR-title and secret-scan jobs with a call to
-   `pr-checks.yml`. The check is renamed to `<job id> / pr-checks`.
+1. In a public repo, replace inline PR-title and secret-scan jobs with
+   a call to `pr-checks.yml`. The check is renamed to
+   `<job id> / pr-checks`. In a private repo, remove them and run
+   `scripts/pr-checks.sh` before each push.
 2. Replace an inline release-please job with a call to
    `release-please.yml`. Keep any `if:` on the calling job, and grant it
    `contents: write` and `pull-requests: write`. Jobs that build release
