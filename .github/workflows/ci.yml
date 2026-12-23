@@ -3,9 +3,9 @@ name: CI
 on:
   push:
     branches: [main]
-    paths: [".github/**"]
+    paths: [".github/**", "scripts/**"]
   pull_request:
-    paths: [".github/**"]
+    paths: [".github/**", "scripts/**"]
   workflow_dispatch:
 
 permissions:
@@ -35,3 +35,10 @@ jobs:
           tar -xzf "$archive" actionlint
       - name: actionlint
         run: ./actionlint -color
+      # The runner image ships shellcheck.
+      - name: shellcheck
+        if: success() || failure()
+        run: shellcheck scripts/*.sh
+      - name: Script tests
+        if: success() || failure()
+        run: scripts/test-pr-checks.sh
