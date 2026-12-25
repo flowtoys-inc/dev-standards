@@ -21,9 +21,6 @@
 #
 # With --session it does nothing unless CLAUDE_CODE_REMOTE is true, and it
 # always exits 0: a failed step is named and the session still starts.
-
-# The install functions run through step(), which shellcheck 0.9 can't follow.
-# shellcheck disable=SC2317
 set -euo pipefail
 
 # Where tools go. Tests point this at a scratch folder.
@@ -163,15 +160,19 @@ install_trufflehog() {
 
 failed=()
 
-# step <name> <function>: run it with errexit on, and note a failure
-# instead of stopping.
+# step <name>: run that install with errexit on, and note a failure instead
+# of stopping. The functions are called by name here, not through "$@":
+# that is how shellcheck sees that they are used.
 step() {
   local name="$1" status=0
-  shift
   set +e
   (
     set -e
-    "$@"
+    case "$name" in
+      shellcheck) install_shellcheck ;;
+      actionlint) install_actionlint ;;
+      trufflehog) install_trufflehog ;;
+    esac
   )
   status=$?
   set -e
@@ -183,10 +184,10 @@ step() {
 
 clone="$(find_clone || true)"
 
-step shellcheck install_shellcheck
+step shellcheck
 if [ -n "$clone" ]; then
-  step actionlint install_actionlint
-  step trufflehog install_trufflehog
+  step actionlint
+  step trufflehog
 else
   log "no clone of this repo here: actionlint and trufflehog wait for the session hook"
 fi

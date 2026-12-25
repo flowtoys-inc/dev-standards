@@ -129,8 +129,11 @@ Limited network with package managers:
 - **Hosts the proxy refused:** none that the script or a check asked for.
   At session start it refused the hosts of several MCP connector plugins
   that the account has installed. This repo uses none of them.
-- **shellcheck 0.9.0** reports SC2317 (unreachable code) for functions
-  that are only called through another function's `"$@"`.
-  `scripts/cloud-setup.sh` turns that one check off for itself.
+- **shellcheck versions disagree.** For install functions that were only
+  called through another function's `"$@"`, 0.9.0 here reported SC2317,
+  and the newer shellcheck on the `ubuntu-26.04` runner reported SC2329
+  instead, which failed CI on the first push while the session's run
+  passed. `scripts/cloud-setup.sh` now calls those functions by name, and
+  both versions pass.
 - **The container already had** git, curl, jq, tar and `gh`. It had no
   shellcheck, actionlint or TruffleHog.
