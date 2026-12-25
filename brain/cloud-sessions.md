@@ -16,7 +16,7 @@ for the setup script itself. All of them run in a cloud session.
 | Shell lint | `shellcheck scripts/*.sh` | shellcheck |
 | PR-check tests | `scripts/test-pr-checks.sh` | git |
 | Cloud-setup tests | `scripts/test-cloud-setup.sh` | nothing extra; CI doesn't run it yet |
-| PR title and secret scan | `scripts/pr-checks.sh --title "<the PR title>"` | TruffleHog, at the version `scripts/pr-checks.sh` pins |
+| PR title and secret scan | `git fetch origin main:refs/remotes/origin/main`, then `scripts/pr-checks.sh --title "<the PR title>"` | TruffleHog, at the version `scripts/pr-checks.sh` pins; the base branch, which a session's clone may lack |
 
 ## Environment settings
 
@@ -99,6 +99,11 @@ What `scripts/cloud-setup.sh` installs:
 - **Read the PR title through `gh`.** `gh pr view` needs GraphQL, which a
   session's GitHub access refuses, so `scripts/pr-checks.sh` falls back
   to the newest commit's subject. Pass `--title`.
+- **Find the base branch without a fetch.** A session started on a branch
+  other than `main` clones only that branch: there is no `origin/main`
+  and no `origin/HEAD`. `scripts/pr-checks.sh` then stops with "can't
+  find the base branch" before it scans. Fetch it first:
+  `git fetch origin main:refs/remotes/origin/main`.
 - **Verify a found credential.** TruffleHog checks a finding against the
   service it belongs to, and Limited network refuses most hosts. Expect
   such a finding to be reported as unknown. Not observed: no scan here
@@ -125,6 +130,18 @@ Limited network with package managers:
 | `scripts/test-pr-checks.sh` | all 27 passed, 0.3 s |
 | `scripts/test-cloud-setup.sh` | all 31 passed, 0.4 s |
 | `scripts/pr-checks.sh --title …` | title ok, secret scan ok |
+
+The same day, a new session in the `dev-standards` environment, started
+on this branch:
+
+| What | Result |
+|---|---|
+| Tools at session start | all three already installed and linked; the environment's setup script had run |
+| `SessionStart:startup` hook | fired, "ready after 0s", nothing to install |
+| `scripts/cloud-setup.sh` | 0.8 s |
+| `actionlint`, `shellcheck scripts/*.sh` | passed |
+| `scripts/test-pr-checks.sh`, `scripts/test-cloud-setup.sh` | 27 and 31 passed |
+| `scripts/pr-checks.sh --title …` | exit 2 at first: no `origin/main` in the clone. After `git fetch origin main:refs/remotes/origin/main` (0.5 s): title ok, scan ok, 2 commits, 0 findings, 1.6 s |
 
 - **Hosts the proxy refused:** none that the script or a check asked for.
   At session start it refused the hosts of several MCP connector plugins
