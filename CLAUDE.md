@@ -264,6 +264,21 @@ rules.
 - **Never commit secrets.** Secret values are set out of band
   (`gh secret set`), never in code.
 
+## Claude Code cloud sessions
+
+- **A repo set up for cloud sessions** (claude.ai/code) has three things:
+  - a setup script (`scripts/cloud-setup.sh`, or wherever the repo keeps
+    scripts) that installs what the checks need
+  - a `SessionStart` hook in `.claude/settings.json` that runs it with
+    `--session`
+  - `brain/cloud-sessions.md`, with the environment settings and what a
+    session can't do
+- **The script reads each version from the file that pins it.** Never pin
+  a second copy in the script. When a check or its tools change, update
+  the script and `brain/cloud-sessions.md` in the same PR.
+- **A cloud session has no hardware, no macOS and no secrets.** Say what
+  it couldn't run; don't call that checked.
+
 ## Repository settings
 
 Settings are applied by hand for now. They will move to code in a

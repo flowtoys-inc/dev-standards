@@ -203,6 +203,13 @@ private repos.
 - Branch, open a PR with a Conventional Commit title, squash-merge.
 - CI runs [actionlint](https://github.com/rhysd/actionlint) when anything
   under `.github/` changes. Run it locally with `actionlint`.
+- CI also runs `shellcheck scripts/*.sh` and `scripts/test-pr-checks.sh`.
+  `scripts/test-cloud-setup.sh` tests the cloud-setup script; run it by
+  hand, since CI doesn't yet.
+- In a Claude Code cloud session, `scripts/cloud-setup.sh` installs the
+  tools these checks need. [`brain/cloud-sessions.md`](brain/cloud-sessions.md)
+  has the environment settings. [`brain/README.md`](brain/README.md) maps
+  the rest of the repo to its docs.
 - Releases are cut by release-please: merging its release PR tags
   `vX.Y.Z`. Callers move to it through their Dependabot PRs.
 - Changing a reusable workflow's inputs, outputs, job names or required
